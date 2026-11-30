@@ -177,9 +177,12 @@ export const CRM_TOPICS: HelpTopic[] = [
       "Choose the Pipeline at the top. Each pipeline has its own stages.",
       "On the Board, drag a deal to the next stage as it progresses. List shows the same deals as a table.",
       "Open a deal to set its value, the customer, the expected close date and the products on it.",
+      "Once the products are added, use Make a quote in the deal. Print it or save it as a PDF, send it to the customer yourself, then mark it Sent, Accepted or Declined.",
       "Mark it Won or Lost when it ends.",
     ],
     meanings: [
+      { term: "Quote", text: "A priced offer made from the deal's products. It keeps its own copy of the lines, so changing the deal later does not change a quote you already sent. Use Update lines from deal on a draft to refresh it." },
+      { term: "Draft / Sent / Accepted / Declined", text: "Only a draft can be edited. A quote that is Sent or Accepted can't be deleted. Accepted is final." },
       { term: "Stage", text: "Where the deal is in your process, such as Quote sent." },
       { term: "Open / Won / Lost", text: "Open deals are still being worked. Won and lost deals are finished." },
       { term: "Products on a deal", text: "Lines with a quantity and a price. Their total can be used as the deal's value with one click." },
