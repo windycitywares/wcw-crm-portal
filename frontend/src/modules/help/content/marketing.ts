@@ -210,7 +210,7 @@ export const MARKETING_TOPICS: HelpTopic[] = [
     keywords: "home overview start summary",
   },
   {
-    id: "account",
+    id: "my-account",
     href: "/account",
     match: /^\/account/,
     title: "Your account",
