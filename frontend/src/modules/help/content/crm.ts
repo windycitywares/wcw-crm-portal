@@ -150,6 +150,7 @@ export const CRM_TOPICS: HelpTopic[] = [
       "Use the tabs at the top to see leads by status. The numbers show how many are in each.",
       "Change a lead's status right in its row as you work them.",
       "Pick “Mine”, “Unassigned” or “Everyone” to choose whose leads you see.",
+      "Press Import to add a whole prospect list from a CSV or Excel file, such as funeral homes. Check the file first; people who are already a lead or a customer are skipped.",
       "When a lead is ready, press Convert. It creates the customer and the deal in one step.",
     ],
     meanings: [

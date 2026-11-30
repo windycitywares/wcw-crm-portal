@@ -1,7 +1,8 @@
 "use client";
 
 import type { Tone } from "@/components/ui/Pill";
-import { apiFetch, qs } from "@/lib/client-api";
+import { apiDownload, apiFetch, qs } from "@/lib/client-api";
+import type { ImportResult } from "@/modules/customers/api";
 import type { Page } from "@/lib/types";
 
 export type LeadStatus = "new" | "contacted" | "qualified" | "unqualified" | "converted";
@@ -139,3 +140,13 @@ export function leadPatch(before: Lead, desired: LeadInput): LeadInput {
   }
   return patch as LeadInput;
 }
+
+export const leadFilesApi = {
+  template: () => apiDownload("/leads/import/template", "leads-import-template.csv"),
+  import: (file: File, dryRun: boolean) => {
+    const body = new FormData();
+    body.set("file", file);
+    body.set("dry_run", String(dryRun));
+    return apiFetch<ImportResult>("/leads/import", { method: "POST", body });
+  },
+};
