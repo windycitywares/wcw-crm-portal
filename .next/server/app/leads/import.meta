@@ -1,0 +1,45 @@
+{
+  "headers": {
+    "x-nextjs-stale-time": "300",
+    "x-nextjs-prerender": "1",
+    "x-next-cache-tags": "_N_T_/layout,_N_T_/(crm)/layout,_N_T_/(crm)/leads/layout,_N_T_/(crm)/leads/import/layout,_N_T_/(crm)/leads/import/page,_N_T_/leads/import"
+  },
+  "segmentPaths": [
+    "/_tree",
+    "/_full",
+    "/_index",
+    "/!KGNybSk/leads/import/__PAGE__"
+  ],
+  "prefetchHints": {
+    "hints": 0,
+    "slots": {
+      "children": {
+        "hints": 64,
+        "slots": {
+          "children": {
+            "hints": 96,
+            "slots": {
+              "children": {
+                "hints": 96,
+                "slots": {
+                  "children": {
+                    "hints": 160,
+                    "slots": null
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "routeCache": {
+    "key": "/route-cache/APP_PAGE/aa261bc216f5bb16b31e159f671d9d4c41334a023ee13bef1d37c3b06212abf5/$/leads/import",
+    "owner": {
+      "kind": "APP_PAGE",
+      "sourceRoute": "/(crm)/leads/import/page"
+    },
+    "isFallback": false
+  }
+}
