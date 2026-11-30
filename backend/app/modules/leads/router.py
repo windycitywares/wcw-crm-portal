@@ -1,14 +1,16 @@
 from typing import Annotated, Literal
 
-from fastapi import APIRouter, Depends, Query, status
+from fastapi import APIRouter, Depends, File, Form, Query, Response, UploadFile, status
 
 from app.core.pagination import PageDep
 from app.core.permissions import Permission
 from app.modules.users.deps import CurrentUser, SessionDep, require
+from app.modules.customers.transfer import ImportResult
 from app.modules.users.models import User
 
 from .schemas import LeadConvert, LeadCreate, LeadOut, LeadPage, LeadSummary, LeadUpdate
 from .service import LeadService
+from .transfer import TEMPLATE_HEADER, LeadTransfer
 
 router = APIRouter(prefix="/leads", tags=["leads"], dependencies=[Depends(require(Permission.SALES_VIEW))])
 
@@ -19,6 +21,20 @@ Writer = Annotated[User, Depends(require(Permission.SALES_EDIT_OWN))]
 async def leads_summary(session: SessionDep, user: CurrentUser) -> LeadSummary:
     """What is in the funnel: a count per status, plus the leads nobody has picked up."""
     return await LeadService(session).summary()
+
+@router.get("/import/template")
+async def import_template(_: Writer) -> Response:
+    """An empty CSV with the columns the lead import understands."""
+    return Response("\ufeff" + ",".join(TEMPLATE_HEADER) + "\r\n", media_type="text/csv; charset=utf-8",
+                    headers={"Content-Disposition": 'attachment; filename="leads-import-template.csv"'})
+
+
+@router.post("/import", response_model=ImportResult)
+async def import_leads(session: SessionDep, actor: Writer, file: Annotated[UploadFile, File()],
+                       dry_run: Annotated[bool, Form()] = True) -> ImportResult:
+    """Check (dry run) or import a CSV/Excel prospect list as leads. Emails that are already a lead or a customer are skipped."""
+    data = await file.read(5 * 1024 * 1024 + 1)
+    return await LeadTransfer(session).import_file(file.filename or "upload.csv", data, actor, dry_run=dry_run)
 
 
 @router.get("", response_model=LeadPage)
