@@ -50,6 +50,7 @@ INSTALLED_MODULES: tuple[str, ...] = (
     "app.modules.reports",
     "app.modules.notifications",
     "app.modules.help",
+    "app.modules.quotes",
     "app.modules.trash",
     "app.integrations.shop",
 )
