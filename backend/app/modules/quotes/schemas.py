@@ -44,7 +44,7 @@ class QuoteOut(BaseModel):
     model_config = ConfigDict(from_attributes=True)
 
     id: int
-    number: str
+    number: str = ""
     deal_id: int
     deal_title: str | None = None
     customer_id: int | None = None
