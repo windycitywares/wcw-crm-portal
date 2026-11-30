@@ -166,6 +166,12 @@ class LeadService:
 
     # ---- writes -------------------------------------------------------------------------------
     async def create(self, data: LeadCreate, actor) -> LeadOut:
+        lead = await self.create_row(data, actor)
+        await self.session.commit()
+        return await self.get(lead.id)
+
+    async def create_row(self, data: LeadCreate, actor) -> Lead:
+        """Add a lead and write its audit and timeline lines, without committing (the CSV import commits once)."""
         values = data.model_dump(exclude_unset=True)
         if not any(values.get(k) for k in ("first_name", "last_name", "company", "email", "phone")):
             raise ValidationFailedError("Give at least a name, company, email or phone")
@@ -178,8 +184,7 @@ class LeadService:
         await self.audit.record("lead.create", actor=actor, entity_type=ENTITY, entity_id=lead.id,
                                 changes=diff({}, snapshot(lead, TRACKED)))
         await self.timeline.record(ENTITY, lead.id, "lead.created", f"Lead added: {lead.display_name}", actor=actor)
-        await self.session.commit()
-        return await self.get(lead.id)
+        return lead
 
     async def update(self, lead_id: int, data: LeadUpdate, actor) -> LeadOut:
         lead = await self._get(lead_id)
