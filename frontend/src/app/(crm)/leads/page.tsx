@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useCallback, useEffect, useState } from "react";
 import { Button } from "@/components/ui/Button";
 import { Field, Input, Select } from "@/components/ui/Field";
@@ -160,9 +161,14 @@ export default function LeadsPage() {
         description={summary ? describeSummary(summary) : "People who might become customers."}
         actions={
           can("sales:edit_own") ? (
-            <Button size="sm" onClick={() => setAdding(true)}>
-              Add lead
-            </Button>
+            <div className="flex gap-2">
+              <Link href="/leads/import" className="inline-flex h-9 items-center rounded-[var(--radius-control)] border border-ink/25 px-3 text-sm font-medium hover:bg-sand focus-visible:outline-2 focus-visible:outline-accent">
+                Import
+              </Link>
+              <Button size="sm" onClick={() => setAdding(true)}>
+                Add lead
+              </Button>
+            </div>
           ) : undefined
         }
       />
